@@ -78,10 +78,11 @@ def cmd_entes():
     (RAW / f"entes_{HOJE}.json").write_text(json.dumps(itens, ensure_ascii=False))
     df = pd.DataFrame(itens)
     print("Colunas:", list(df.columns))
-    print("Valores de esfera:", df["esfera"].unique() if "esfera" in df else "n/d")
-    mask = (df["uf"] == UF) & df["esfera"].str.contains("unic", case=False, na=False)
+    print("Valores de esfera:", df["esfera"].unique())
+    df["populacao"] = pd.to_numeric(df["populacao"], errors="coerce")
+    mask = (df["uf"] == UF) & (df["esfera"] == "M")
     amostra = (df[mask & (df["populacao"] <= POP_MAX)]
-               .sort_values("cod_ibge").drop_duplicates("cod_ibge", keep="last"))
+               .sort_values(["cod_ibge", "exercicio"]).drop_duplicates("cod_ibge", keep="last"))
     amostra.to_csv(PROC / "amostra_entes.csv", index=False)
     print(f"Municípios de {UF}: {df[mask]['cod_ibge'].nunique()} | na amostra (<= {POP_MAX} hab.): {len(amostra)}")
 
