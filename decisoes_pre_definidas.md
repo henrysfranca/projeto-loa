@@ -49,9 +49,9 @@
 N1(t) = R(t−2) × (1 + IPCA acumulado de janeiro até a data de corte do ano t−1)
 
 - **Justificativa:** a LOA do ano t é elaborada em t−1. A regra só pode usar a informação disponível naquele momento: a receita realizada completa de t−2 e a inflação observada até a data de corte.
-- **Data de corte única:** 30 de setembro de t−1, ou seja, IPCA mensal de janeiro a setembro de t−1 (9 meses). É uma simplificação documentada, aplicada igualmente a todos os municípios e anos.
+- **Data de corte única:** 30 de setembro de t−1. Como o IPCA de setembro só é divulgado em outubro, o acumulado usa o IPCA mensal de janeiro a agosto de t−1 (8 meses). É uma simplificação documentada, aplicada igualmente a todos os municípios e anos.
 - **Correção obrigatória do código atual:** a função `montar_painel` hoje acumula a inflação de t−1 **e de t** (`range(t-lag+1, t+1)`). Isso dá à regra informação que a LOA não tinha e contradiz o princípio ex-ante. O fator é reescrito com o IPCA mensal até a data de corte, e `montar_painel(..., ipca=...)` não é usado.
-- **Limitação assumida:** N1 deixa de fora a inflação entre a data de R(t−2) e dezembro de t−2, e a de outubro a dezembro de t−1. Ela tende a subestimar a receita em anos de inflação positiva, o que favorece a LOA. Por isso H2 será interpretada com cautela, e a regra N2 (inflação realizada até o corte mais expectativa Focus) fica como extensão da Etapa 3.
+- **Limitação assumida:** N1 deixa de fora a inflação entre a data de R(t−2) e dezembro de t−2, e a de setembro a dezembro de t−1. Ela tende a subestimar a receita em anos de inflação positiva, o que favorece a LOA. Por isso H2 será interpretada com cautela, e a regra N2 (inflação realizada até o corte mais expectativa Focus) fica como extensão da Etapa 3.
 
 ## 6. Regras de exclusão e qualidade dos dados
 
@@ -111,3 +111,10 @@ O porte usa a população da lista de entes de 2026 para toda a janela 2015-2025
 ## 12. Alterações posteriores
 
 _(nenhuma até a data de registro)_
+
+## 12. Alterações posteriores
+
+| Data | Alteração | Justificativa |
+|------|-----------|---------------|
+| 25/11/2026 | N1 passa a acumular o IPCA mensal de janeiro a agosto de t−1 (8 meses), e não mais até setembro. | O IPCA de setembro só é divulgado em outubro, depois da data de corte de 30/set. Alteração feita antes de qualquer estimativa de H1 ou H2. |
+| 25/11/2026 | Registro de transparência: as médias anuais descritivas de e_LOA e e_N1 foram vistas antes da estimativa de H1 e H2. O N1 foi mantido como definido, sem alteração depois dessa visualização. | Evitar que a escolha do benchmark dependa dos resultados. |
