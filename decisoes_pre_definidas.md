@@ -118,3 +118,5 @@ _(nenhuma até a data de registro)_
 |------|-----------|---------------|
 | 25/11/2026 | N1 passa a acumular o IPCA mensal de janeiro a agosto de t−1 (8 meses), e não mais até setembro. | O IPCA de setembro só é divulgado em outubro, depois da data de corte de 30/set. Alteração feita antes de qualquer estimativa de H1 ou H2. |
 | 25/11/2026 | Registro de transparência: as médias anuais descritivas de e_LOA e e_N1 foram vistas antes da estimativa de H1 e H2. O N1 foi mantido como definido, sem alteração depois dessa visualização. | Evitar que a escolha do benchmark dependa dos resultados. |
+
+| 28/11/2026 | Análises exploratórias executadas depois de H1 e H2: decomposição do EQM, Mincer-Zarnowitz em logs (adaptação), resultados por faixa de porte, divisão em 2015–2020 e 2021–2025, e conferência de 2023 sem Martins Soares. | Não faziam parte das hipóteses registradas. São reportadas como descritivas, sem correção para comparações múltiplas. |
