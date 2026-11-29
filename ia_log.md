@@ -30,3 +30,13 @@ Ferramenta: Claude (Anthropic), chat. O histórico anterior a 20/11/2026 não fo
 ## Declaração
 
 Usei IA como apoio, de forma crítica e transparente. As decisões metodológicas, a execução do código e a conferência dos resultados são minhas.
+
+## 28/11/2026
+- IA: sugeriu o formato das células do notebook (03_eda_figuras) e modelos de texto para cada linha dos arquivos markdown (decisoes_pre_definidas.md e ia_log.md), incluindo a nova linha da seção 12 e a entrada deste log. Também redigiu os markdowns, apontou a repetição da seção 12 e o defeito na tabela, e propôs os comandos de commit.
+- Eu verifiquei: analisei, testei e corrigi as células e os textos sugeridos antes de adotá-los, e conferi o conteúdo dos markdowns contra os dados e o código do projeto. As decisões metodológicas e a execução do código são minhas.
+
+## 28/11/2026
+- IA: revisou o notebook 03_eda_figuras; apontou que a leitura da Figura 3 era o texto do porte e propôs novo texto; corrigiu o texto sobre Comendador Gomes, que contradizia a conciliação feita; sugeriu checagens numéricas para a Seção 3 (assimetria, mediana de log10) e a limpeza de células repetidas; escreveu os comandos de commit.
+- Eu verifiquei: conferi os números do notebook contra a Tabela 5 e o código (cobertura, participações por faixa, médias, desvios e quartis por porte, contagem dos 14 outliers negativos, dos 3 positivos e das 37 exclusões); rodei a célula dos intervalos de 95% da Figura 3 e confirmei quais anos incluem zero; rodei as células de assimetria e mediana de log10 da Seção 3 e ajustei o texto ao resultado; apaguei as células repetidas; executei Restart & Run All sem erro, com as quatro figuras geradas; e rodei `git status`, que mostrou working tree clean após o push.
+
+
