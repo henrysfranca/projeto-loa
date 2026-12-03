@@ -1,0 +1,21 @@
+{
+  "descricao": "Resposta bruta da API do SICONFI (RREO Anexo 01) para 663 municípios de MG com até 20.000 hab., 2015 a 2025, sem edição, mais id_ente, ano_ref e tentativa.",
+  "data_extracao": "2026-11-20",
+  "endpoint": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo",
+  "autenticacao": "nenhuma (API pública)",
+  "tentativas_na_ordem": [
+    "RREO|RREO-Anexo 01|6",
+    "RREO Simplificado|RREO-Anexo 01|6",
+    "RREO Simplificado|RREO-Anexo 01|2"
+  ],
+  "arquivos_de_cache": 7293,
+  "pares_municipio_ano": 7293,
+  "linhas": 2210915,
+  "arquivo": "rreo_anexo01_snapshot.csv.gz",
+  "tamanho_mb": 27.1,
+  "sha256": "9c45114dbd20f6b2d4555fb3940787e9d893f0564878fe7af66d13e859832582",
+  "gerado_em": "2026-12-03T19:29:49+00:00",
+  "python": "3.14.7",
+  "pandas": "3.1.1",
+  "requests": "2.34.2"
+}

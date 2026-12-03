@@ -3,4 +3,4 @@ __pycache__/
 .ipynb_checkpoints/
 data/raw/rreo/
 notebooks/cache_siconfi/
-data/raw/
+git status -sb
