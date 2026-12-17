@@ -7,6 +7,10 @@ Este projeto (Etapas 2 e 3: análise exploratória, modelagem, resultados e robu
 
 As métricas, a amostra, a janela e as regras de exclusão foram registradas em `decisoes_pre_definidas.md` antes da estimativa de H1 e H2. Os procedimentos da Etapa 3 foram definidos depois de conhecidos os resultados da Etapa 2 e são tratados como análise de sensibilidade (exploratória).
 
+**Autor:** Henry Silva França, Bacharelado em Ciências Econômicas, Universidade Federal de Juiz de Fora. Disciplina: Modelagem Econômica e Ciência de Dados. Professor: Paulo César Coimbra Lisbôa.
+
+**Artigo:** [`artigo/ArtigoFinal_LOA.pdf`](artigo/ArtigoFinal_LOA.pdf)
+
 ## Método em resumo
 
 | Item | Definição |
@@ -62,7 +66,7 @@ Os resultados variam entre anos e faixas de porte. As análises por faixa e por 
 | `src/dados_brutos.py` | Carrega o snapshot (ou coleta da API com `forcar_api=True`) |
 | `src/empacotar_bruto.py` | Junta o cache em um snapshot e gera o manifesto |
 | `src/simulador_poder.py` | Testes de inferência sobre médias anuais e simulação de poder do teste de viés (ver "Simulador de poder") |
-| `src/verificar_reproducao.py` | Confere os resultados da Etapa 2 com `tabela_final.csv` (ver "Como reproduzir") |
+| `src/verificar_reproducao.py` | Confere os resultados das Etapas 2 e 3 com os valores do artigo (ver "Como reproduzir") |
 | `notebooks/01_eda.ipynb` | Carregamento do bruto (snapshot), painel, regras de exclusão, outliers, regra N1 e testes de H1 e H2 |
 | `notebooks/02_modelo.ipynb` | Análises posteriores a H1 e H2: decomposição do EQM, Mincer-Zarnowitz em logs, resultados por porte e 2023 sem Martins Soares |
 | `notebooks/03_eda_figuras.ipynb` | EDA e geração das quatro figuras |
@@ -70,11 +74,33 @@ Os resultados variam entre anos e faixas de porte. As análises por faixa e por 
 | `resultados_fase3/` | Tabelas gravadas pelo notebook 04 (ver "Saídas da Etapa 3") |
 | `data/raw/` | Snapshot do SICONFI (`rreo_anexo01_snapshot.csv.gz`), `MANIFESTO.json`, lista de entes e IPCA bruto |
 | `data/processed/` | `amostra_entes.csv`, `painel_bruto.csv`, `painel_final.csv`, `tabela_final.csv`, `ipca_433.csv` e `excluidos_pr_duplicado.csv` |
+| `artigo/` | Artigo em PDF (`ArtigoFinal_LOA.pdf`) |
 | `figuras/` | Figuras geradas pelos notebooks 03 e 04 |
 | `decisoes_pre_definidas.md` | Decisões metodológicas registradas antes dos testes |
 | `ia_log.md` | Registro do uso de IA generativa |
 
 O cache local por município e ano (`notebooks/cache_siconfi/`) não é versionado; o que vai ao repositório é o snapshot consolidado em `data/raw/`.
+
+## Dicionário de `data/processed/tabela_final.csv`
+
+| Coluna | Significado |
+|--------|-------------|
+| `id_ente` | Código do município (IBGE) |
+| `ano_ref` | Ano da LOA |
+| `ente` | Nome do município |
+| `populacao` | População da lista de entes (2026) |
+| `porte` | Faixa: `ate_5k`, `5k_10k` ou `10k_20k` |
+| `P` | Previsão inicial da receita tributária (R$) |
+| `R` | Receita tributária realizada até o 6º bimestre (R$) |
+| `e_LOA` | ln(R / P) |
+| `flag_outlier` | Verdadeiro quando \|e_LOA\| > 2 ou P < 10.000 |
+| `R_lag2` | R de dois anos antes (R$) |
+| `fator_ipca` | 1 + IPCA acumulado de janeiro a agosto de t−1 |
+| `N1` | Previsão da regra simples: `R_lag2` × `fator_ipca` (R$) |
+| `e_N1` | ln(R / N1) |
+| `d` | e_LOA² − e_N1² (negativo: a LOA errou menos) |
+
+As colunas da regra N1 ficam vazias em 2015 e 2016 e quando não há R de dois anos antes.
 
 ## Notebook 04: resultados da Etapa 3
 
@@ -93,11 +119,23 @@ O notebook reimplementa uma análise gerada originalmente por um script de IA (`
 
 `resultados_fase3/` guarda as tabelas das seções 3 a 6 do notebook 04. As figuras da Etapa 3 vão para `figuras/` (por exemplo, `fig3_oos.png`, com a razão de EQM fora da amostra, e `fig4_poder.png`, com a taxa de rejeição por viés verdadeiro). As figuras `fig1` a `fig4` do notebook 03 têm nomes próprios (`fig1_cobertura.png`, `fig2_distribuicoes.png`, `fig3_erro_ano.png` e `fig4_erro_porte.png`).
 
-<!-- PREENCHER: listar os arquivos reais de resultados_fase3/ com `Get-ChildItem resultados_fase3 | Select-Object Name` -->
-
 | Arquivo | Conteúdo |
 |---------|----------|
-| `[nome do arquivo]` | `[tabela correspondente do notebook 04]` |
+| `t_inferencia.csv` | H1 e H2 por cenário e procedimento de inferência |
+| `t_anual.csv` | Médias anuais de e_LOA, d e d_abs |
+| `t_leave_one_year_out.csv` | H2 com a retirada de um ano por vez |
+| `t_porte.csv` | Inferência por faixa de porte |
+| `t_periodo.csv` | H1 nos subperíodos 2015–2020 e 2021–2025 |
+| `t_mz.csv` | Regressão de Mincer-Zarnowitz em logs |
+| `t_oos.csv` | Validação fora da amostra, com todos os casos e sem outliers |
+| `t_oos_por_ano.csv` | Erro quadrático médio fora da amostra por ano |
+| `t_oos_por_ano_abs.csv` | Erro absoluto médio fora da amostra por ano |
+| `t_poder.csv` | Simulação de poder do teste de viés |
+
+| Figura | Gerada por |
+|--------|------------|
+| `fig1_cobertura.png`, `fig2_distribuicoes.png`, `fig3_erro_ano.png`, `fig4_erro_porte.png` | Notebook 03 |
+| `fig1_erro_anual.png`, `fig2_robustez.png`, `fig3_oos.png`, `fig4_poder.png` | Notebook 04 |
 
 ## Simulador de poder
 
@@ -130,13 +168,15 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+No Linux ou macOS, ative o ambiente com `source .venv/bin/activate`.
+
 **Opção A: a partir dos dados já processados (rápido).** Os arquivos de `data/processed/` estão no repositório. Execute `notebooks/02_modelo.ipynb`, `notebooks/03_eda_figuras.ipynb` e `notebooks/04_resultados_fase3.ipynb` (Restart & Run All). Os três leem apenas `data/processed/` e não precisam de acesso à API. O notebook 04 usa `src/simulador_poder.py`, que precisa estar em `src/`.
 
 **Opção B: do bruto congelado (recomendada para conferir tudo).** Parte do snapshot da API do SICONFI versionado em `data/raw/rreo_anexo01_snapshot.csv.gz`, extraído na data registrada em `data/raw/MANIFESTO.json`, que traz também o hash SHA-256 do arquivo. Não precisa de internet.
 
 1. Execute `notebooks/01_eda.ipynb` do início ao fim (Restart & Run All). Ele monta o painel, aplica as regras de exclusão, gera `painel_final.csv` e `tabela_final.csv`, e calcula o IPCA acumulado, a regra N1 e os testes de H1 e H2.
 2. Execute `02_modelo.ipynb`, `03_eda_figuras.ipynb` e `04_resultados_fase3.ipynb`. O notebook 04 regrava as tabelas em `resultados_fase3/`.
-3. Confira com `python src/verificar_reproducao.py`, que compara os resultados da Etapa 2 (H1 e H2 do `01_eda.ipynb`) com `tabela_final.csv` e deve terminar em "REPRODUÇÃO CONFIRMADA". O script **ainda não cobre** as tabelas de `resultados_fase3/`; para a Etapa 3, a conferência é feita comparando as saídas do notebook 04 com a seção de resultados do artigo.
+3. Confira com `python src/verificar_reproducao.py`, que deve terminar em "REPRODUÇÃO CONFIRMADA". Ele recalcula H1 e H2 (Etapa 2) a partir de `tabela_final.csv` e compara as tabelas de `resultados_fase3/` (Etapa 3) com os valores do artigo. Para a Etapa 3, execute antes o notebook 04, que regrava essas tabelas.
 
 **Opção C: coleta ao vivo na API (lenta; pode divergir).** A API é pública e não exige chave. Em `01_eda.ipynb`, use `carregar_bruto(entes, anos=range(2015, 2026), forcar_api=True)`: são 7.293 pedidos, retomáveis pelo cache local em `notebooks/cache_siconfi/` (não versionado). Os municípios podem retificar dados, então os números podem diferir dos do relatório. Para gerar um novo snapshot: `python src/empacotar_bruto.py --data-extracao AAAA-MM-DD`.
 
@@ -147,7 +187,7 @@ pip install -r requirements.txt
 ## Reprodutibilidade
 
 - Versões dos pacotes fixadas em `requirements.txt`.
-- Data de extração e hash do snapshot em `data/raw/MANIFESTO.json`. Testado com Python 3.14.7 (Windows).
+- Data de extração e hash do snapshot em `data/raw/MANIFESTO.json`. Testado com Python 3.14.7 (Windows). Os quatro notebooks também foram reexecutados em Linux com Python 3.13, com os mesmos resultados.
 - A única etapa com processo aleatório é a simulação de poder (seção 6 do notebook 04), com semente fixa (2026).
 - Decisões metodológicas e alterações posteriores, com data e justificativa, em `decisoes_pre_definidas.md`.
 
